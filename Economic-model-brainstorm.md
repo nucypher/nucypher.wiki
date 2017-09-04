@@ -1,0 +1,2 @@
+* Is it possible for Eve to prove that she fulfilled her duty to Alice and Bob?
+* How can we issue a challenge that is, to Eve, indistinguishable from a proper re-encryption job, but that is impervious to cheating by colluding nodes?
