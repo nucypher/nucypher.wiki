@@ -1,18 +1,20 @@
 The network must ensure that:
 
-* Bob gets the proper cyphertext fragment from Eve upon request.
-* Eve gets paid for providing the proper cyphertext fragment (and possibly other duties).
+* Bob gets the proper cyphertext fragment from Ursula upon request.
+* Ursula gets paid for providing the proper cyphertext fragment (and possibly other duties).
 
-* **Bounced Check Corkboard**: Eve provides to Bob, but Bob dines-and-dashes.  Eve announces Bob's bad behavior.  Other nodes housing Bob's fragments refuse to deal with Bob until he settles his bill with Eve.
+* **Bounced Check Corkboard**: Ursula provides to Bob, but Bob dines-and-dashes.  Ursula announces Bob's bad behavior.  Other nodes housing Bob's fragments refuse to deal with Bob until he settles his bill with Ursula.
 
-* #1) What incentive do the nodes have to ignore Bob?  After all, Bob refusing to pay Eve doesn't mean for sure that he'll shaft them.
+* #1) What incentive do the nodes have to ignore Bob?  After all, Bob refusing to pay Ursula doesn't mean for sure that he'll shaft them.
 
-* #2) What if Eve lies?  What if Bob paid and Eve still claims he didn't?  -- Bob needs to have a proves smart contract which he completed with Eve which makes specific reference to the fragment in question.
+* #2) In order to protect Bob from a dishonest Ursula, Bob needs to have a smart contract which he completed with Ursula which makes specific reference to the fragment in question.
 
+* #3) How can we ensure that Bob cannot get away with a large number, or even a full critical mass of cFrags before Ursula can announce that he dined-and-dashed?
 
-* Is it possible for Eve to prove that she fulfilled her duty to Alice and Bob?
-* How can we issue a challenge that is, to Eve, indistinguishable from a proper re-encryption job, but that is impervious to cheating by colluding nodes?
+* Is it possible for Ursula to prove that she fulfilled her duty to Alice and Bob?  (see [[Verification:-"Challenge-Pack"]]
+* How can we issue a challenge that is, to Ursula, indistinguishable from a proper re-encryption job, but that is impervious to cheating by colluding nodes?  (again, [[Verification:-"Challenge-Pack"]])
 * How can we prevent Bob from dine-and-dashing?
+* Once we have limited the ability for Bob and Ursula to be either dishonest or chaotic, which powers have we inadvertently delegated to Alice and how can we check them?
 
 ## Rules
 
