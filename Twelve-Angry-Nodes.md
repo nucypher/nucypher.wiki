@@ -1,0 +1,23 @@
+If Bob or Ursula are unhappy doing business with one another, they may lodge a complaint which is heard at a subsequent trial.  They must initiate a trial within <n> blocks; failure to do so will cause the contract's default mechanism to execute.
+
+Trials are presided over by Jerry.
+
+Nodes are selected to play Jerry by provably fair random drawing, with each token representing a chance to win.  Any node can decline to participate, but must do so affirmatively.
+
+==Court is in Session==
+During a Court Session, outstanding claims by Bob and Ursula are reviewed by Jerry.
+
+If Ursula does not show possession of a Fingerprint, Jerry must find in Bob's favor.  **In this scenario, we can conclude that Ursula is selfish and dishonest**.
+
+If Ursula does show possession of a Fingerprint, Jerry must conclude that Ursula did perform re-encryption.
+
+If Bob continues to claim that, despite the authenticity of the Fingerprint, he did not receive a cFrag, Jerry must examine whether Ursula is Chaotic.
+
+<Here we need content about the challenge protocol and adding uncertainly for Ursula over the matter of which is the c-in and which is the challenge.
+
+===Disposition==
+
+If Court concludes in Bob's favor, he is relieved of the terms of the contract.
+
+If Court concludes in Ursula's favor, Bob is Ostracized until he fulfills the terms of the contract.
+
