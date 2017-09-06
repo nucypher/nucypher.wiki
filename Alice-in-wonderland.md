@@ -1,0 +1,8 @@
+Because of the many checks on Bob and Ursula, Alice gains relative advantage in a number of areas which might be used to deny service or otherwise abuse Ursula or other Alices.
+
+===Forged IDs===
+Alice enlists the services of Eve to provide a list of IDs which are available as part of active Policies on The Network.  Once Eve provides an ID believed by Alice to correspond to a Policy which Alice seeks to disrupt, Alice can engage Ursula in order to set a policy *with that same ID*.
+
+In order to prevent this, Ursula will demand that the ID is prepended with a hash of Alice's public key.  Alice must provide the public key and sign the payload in order for Ursula to accept.
+
+This way, Alice cannot set an ID that already exists on the network without also owning the private key used to sign the payload for the Policy matching that ID.
