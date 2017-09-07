@@ -2,7 +2,7 @@
 
 Re-encryption pre-payment is a method to incentivize Nodes from leaking re-encryption keys.
 
-When Alice wants to distribute a re-encryption key, she will deposit an amount of tokens that last for every re-encryption. When a node (Ursula) re-encrypts a cFrag, it will draw from the amount of tokens that Alice deposited. When this amount is depleted, the key is considered revoked.
+When Alice wants to distribute a re-encryption key, she will deposit an amount of tokens that last for every re-encryption. When a node (Ursula) re-encrypts a cIn, it will draw from the amount of tokens that Alice deposited. When this amount is depleted, the key is considered revoked.
 
 Put simply, Alice pays more for more re-encryptions.
 
