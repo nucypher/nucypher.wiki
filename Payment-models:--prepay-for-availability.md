@@ -65,9 +65,13 @@ If Ursula doesn't respond in the next few blocks, she gets penalized after some 
 
 If Ursula responds but it's garbage, we get to the next point; if it's not garbage - money don't get seized. In any case, Ursula says::
 
-    ch_i, ch_j, ch_h, sig(ursula, hash(ch_i + ch_j + ch_h)), ursula_pubkey
+    ch_i, ch_u, ch_h, sig(ursula, hash(ch_i + ch_u + ch_h)), ursula_pubkey
 
-* If Ursula returns garbage, Bob published both Ursula's response (signed by Ursula) and the input challenge (signed by Alice) to the smart contract
+* If Ursula returns garbage, Bob published both Ursula's response (signed by Ursula) and the input challenge (signed by Alice) to the smart contract (or if Bob
+  doesn't do that, Ursula was ok and continue)::
+
+    Guys, Ursula got the wrong result! ch_i, ch_j, ch_h, sig(alice, ch_h + ch_i + ch_j)
+
 * Smart contract can verify that Ursula's response is not the same as the challenge pack response, so it starts waiting for Ursula to publish here rekey if she
   wants to prove that Alice was lying about the value in the challenge pack
 * If Ursula publishes the correct rekey, she gets Alice's prepaid money, but if she doesn't - she gets penalized
