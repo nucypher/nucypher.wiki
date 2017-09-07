@@ -4,14 +4,24 @@ Intro
 In this protocol, Alice (or Bob?) pays only for availability of re-encryption keys. The protocol enforces correctness and online availability of all the nodes.
 When Alice creates a policy, she sends kFrags (Alice -> Bob) and challenge packs encrypted for Bob and saves them with the nodes.
 
+The protocol is described in a self-sustained way, repeating some of the things described in [[Verification:-"Challenge-Pack"]].
+
 Normal behavior
 =================
 
 Alice agrees that Ursula(s) will handle kFrags for the specified time and pre-pays to the smart contract for that. If everything goes well, smart contract
 unlocks the payment gradually (linearly), and Ursula can withdraw the "vested" amount at any time.
 
+In order to prevent DDOS attacks, Bob can use proof-of-work. If there are too many requests going to Bob's kFrag, the difficulty for this kFrag goes up.
+
 Detection of misbehaving nodes
 ================================
+
+In order to make it possible to detect misbehaving nodes, when Alice deploys a new set of kFrags, she needs to also record a "challenge pack", encrypted for
+Bob. The challenge pack contains tuples ``challenge = (c_c_in, c_c_frag_out)`` signed by Alice ``sig(alice, challenge)``, where::
+
+    c_c_in = secure_random()
+    c_c_frag_out = reencrypt(kFrag, c_c_in)
 
 At any time, Bob can report misbehaving nodes using the challenge pack protocol. After successfully reporting, Bob gets rewarded if Ursula was caught not
 re-encrypting properly.
