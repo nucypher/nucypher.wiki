@@ -67,12 +67,17 @@ If Ursula responds but it's garbage, we get to the next point; if it's not garba
 
     ch_i, ch_u, ch_h, sig(ursula, hash(ch_i + ch_u + ch_h)), ursula_pubkey
 
-* If Ursula returns garbage, Bob published both Ursula's response (signed by Ursula) and the input challenge (signed by Alice) to the smart contract (or if Bob
-  doesn't do that, Ursula was ok and continue)::
+If Ursula returns garbage, Bob published both Ursula's response (signed by Ursula) and the input challenge (signed by Alice) to the smart contract (or if Bob
+doesn't do that, Ursula was ok and continue)::
 
     Guys, Ursula got the wrong result! ch_i, ch_j, ch_h, sig(alice, ch_h + ch_i + ch_j)
 
-* Smart contract can verify that Ursula's response is not the same as the challenge pack response, so it starts waiting for Ursula to publish here rekey if she
-  wants to prove that Alice was lying about the value in the challenge pack
-* If Ursula publishes the correct rekey, she gets Alice's prepaid money, but if she doesn't - she gets penalized
-* If Ursula ended up being penalized, Bob gets the seized money
+Smart contract can verify that Ursula's response is not the same as the challenge pack response, so it starts waiting for Ursula to publish here rekey if she
+wants to prove that Alice was lying about the value in the challenge pack::
+
+    I (Ursula) did everything right, just verify it yourself: kFrag, sig(ursula, hash(kFrag))
+
+If Ursula publishes the correct rekey, she gets Alice's prepaid money, but if she doesn't - she gets penalized. If the kFrag was indeed correct, Alice lied
+about the challenge, and, hence, she plotted that from the very beginning to frame Ursula, and Alice's kFrag is not of any value.
+
+If Ursula ended up being penalized, Bob gets the seized money.
