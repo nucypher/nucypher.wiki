@@ -18,20 +18,23 @@ Detection of misbehaving nodes
 ================================
 
 In order to make it possible to detect misbehaving nodes, when Alice deploys a new set of kFrags, she needs to also record a "challenge pack", encrypted for
-Bob. The challenge pack contains tuples ``challenge = (c_c_in, c_c_frag_out)`` signed by Alice ``sig(alice, challenge)``, where::
+Bob. The challenge pack contains tuples ``challenge = (ch_i, ch_j)`` signed by Alice ``sig(alice, challenge)``, where::
 
-    c_c_in = secure_random()
-    c_c_frag_out = reencrypt(kFrag, c_c_in)
+    ch_i = secure_random()
+    ch_j = reencrypt(kFrag, ch_i)
 
 At any time, Bob can report misbehaving nodes using the challenge pack protocol. After successfully reporting, Bob gets rewarded if Ursula was caught not
 re-encrypting properly.
 
-Misbehavior modes:
+Possible misbehavior modes:
 
-* Not being online for re-encryption
-* Returning false results
+* Ursula not being online for re-encryption;
+* Ursula returning false results;
+* Alice producing the wrong challenge pack intentionally, in order to frame Ursula as guilty;
+* Bob trying to spam Ursula(s) in order to damage the system's availability (alternatively, EvilBob trying to make Ursulas who handle Bob's kFrags
+  unavailable).
 
-Both can be because of forgetting the kFrag, or Ursula simply going offline.
+Ursula's misbehavior can be caused by Ursula forgetting the kFrag, refusing to operate (because she doesn't like Bob) or Ursula simply going offline.
 
 The protocol will look like:
 
