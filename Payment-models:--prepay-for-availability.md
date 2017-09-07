@@ -10,9 +10,17 @@ Normal behavior
 =================
 
 Alice agrees that Ursula(s) will handle kFrags for the specified time and pre-pays to the smart contract for that. If everything goes well, smart contract
-unlocks the payment gradually (linearly), and Ursula can withdraw the "vested" amount at any time.
+unlocks the payment gradually (linearly), and Ursula can withdraw the "vested" amount at any time. Only if Ursula misbehaves, the vesting can stop.
 
 In order to prevent DDOS attacks, Bob can use proof-of-work. If there are too many requests going to Bob's kFrag, the difficulty for this kFrag goes up.
+
+What gets published in the contract for the agreement between Ursula and Alice::
+
+    hash(kFrag), ursula_pubkey, alice_pubkey, sig(alice, hash(kFrag))
+
+Ursula should agree to handle it::
+
+    sig(ursula, hash(kFrag))
 
 Detection of misbehaving nodes
 ================================
@@ -22,6 +30,12 @@ Bob. The challenge pack contains tuples ``challenge = (ch_i, ch_j)`` signed by A
 
     ch_i = secure_random()
     ch_j = reencrypt(kFrag, ch_i)
+    ch_h = hash(kFrag)
+
+There is also a signature of ``ch_i`` attached. So all the Alice's signatures for this challenge are::
+
+    sig(alice, ch_h + ch_i)
+    sig(alice, ch_h + challenge)
 
 At any time, Bob can report misbehaving nodes using the challenge pack protocol. After successfully reporting, Bob gets rewarded if Ursula was caught not
 re-encrypting properly.
@@ -37,11 +51,22 @@ Possible misbehavior modes:
 Ursula's misbehavior can be caused by Ursula forgetting the kFrag, refusing to operate (because she doesn't like Bob) or Ursula simply going offline.
 
 The protocol will look like:
+------------------------------
 
-* Bob challenges Ursula with a value from challenge pack
-* If Ursula doesn't respond in time, Bob publishes the input string (signed by Alice) to the smart contact
-* If Ursula doesn't respond in the next few blocks, she gets penalized
-* If Ursula responds but it's garbage, we get to the next point; if it's not garbage - money don't get seized
+Bob challenges Ursula with a value from challenge pack::
+
+    Ursula, decrypt: ch_i
+
+If Ursula doesn't respond in time, Bob publishes the input string (signed by Alice) to the smart contact (or oracles)::
+
+    Alert, Ursula didn't decrypt: ch_i, ch_h, sig(alice, ch_h + ch_i), alice_pubkey
+
+If Ursula doesn't respond in the next few blocks, she gets penalized after some specified number of blocks.
+
+If Ursula responds but it's garbage, we get to the next point; if it's not garbage - money don't get seized. In any case, Ursula says::
+
+    ch_i, ch_j, ch_h, sig(ursula, hash(ch_i + ch_j + ch_h)), ursula_pubkey
+
 * If Ursula returns garbage, Bob published both Ursula's response (signed by Ursula) and the input challenge (signed by Alice) to the smart contract
 * Smart contract can verify that Ursula's response is not the same as the challenge pack response, so it starts waiting for Ursula to publish here rekey if she
   wants to prove that Alice was lying about the value in the challenge pack
