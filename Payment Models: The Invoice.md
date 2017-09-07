@@ -1,8 +1,16 @@
-When Alice proposes a Contract to Ursula, Alice sets a Job Price - the amount Ursula will receive for each re-encryption she performs.  Alice deposits into an address specifically assigned to the kFrag in question (a "Fund") in order to cover the Job Price into the future.
+When Alice proposes a Contract to Ursula, Alice sets a Job Price (probably actually flexible and subject to market conditions) - the amount Ursula will receive for each re-encryption she performs.
 
-To request re-encryption service from Ursula, Bob provides her with any number of signed cyphertext inputs.  Any number of these may be be [[challenges|The-challenge:-keeping-Alice,-Bob,-and-Ursula-honest]].
+Alice may pre-pay for any number of re-encryption jobs by providing signed tuples where the first element is a public key (to identify Bob) and the second element is an wallet address to be used to cover the costs.  Collectively, these represent a Fund
 
-Along with these, Bob must include a signed "Work Order," indicating the number of re-encryption tasks Ursula will have ever performed after the job is complete.  To do this, of course, Bob simply adds the previous total with the number being requested.
+Anyone may request re-encryption service from Ursula - we'll refer to this customer as "Bob" even if it isn't the same person who holds the public key Alice understands to belong to Bob.
+
+Bob must show Ursula a public key and, if he intends to self pay, an address.  Otherwise, of course, his public key must match the public key of an address in the Fund.
+
+Ursula completes the onboarding process for Bob by sending him a nonce, indicating that she is ready to begin re-encrypting.
+
+To request re-encryption service from Ursula, Bob provides her with any number of signed cyphertext inputs ("c-in").  Any number of these may be be [[challenges|The-challenge:-keeping-Alice,-Bob,-and-Ursula-honest]].  In addition to signing the c-ins, he also signs a tuple where the first element is a list of all the c-ins and the second element is the nonce.
+
+Bob must also include a signed "Work Order," indicating the number of re-encryption tasks Ursula will have ever performed after the job is complete.  To do this, of course, Bob simply adds the previous total with the number being requested.
 
 Ursula performs re-encryption on each object provided by Bob and gives back both the re-encryption result and a signed tuple of the input and output ("Ursula's testimony").
 
