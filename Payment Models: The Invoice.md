@@ -1,3 +1,5 @@
+**The protocol described on this page is a brainstorm, not a finalized specification or whitepaper.  The best ideas will become part of our protocol; the others won't.  We welcome Pull Requests which can help us distinguish the latter from the former.**
+
 When Alice proposes a Contract to Ursula, Alice sets a Job Price (probably actually flexible and subject to market conditions) - the amount Ursula will receive for each re-encryption she performs.
 
 Alice may pre-pay for any number of re-encryption jobs by providing signed tuples where the first element is a public key (to identify Bob) and the second element is an wallet address to be used to cover the costs.  Collectively, these represent a Fund

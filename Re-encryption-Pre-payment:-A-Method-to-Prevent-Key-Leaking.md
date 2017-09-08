@@ -1,3 +1,5 @@
+**The protocol described on this page is a brainstorm, not a finalized specification or whitepaper.  The best ideas will become part of our protocol; the others won't.  We welcome Pull Requests which can help us distinguish the latter from the former.**
+
 # Re-encryption Pre-payment
 
 Re-encryption pre-payment is a method to incentivize Nodes from leaking re-encryption keys.

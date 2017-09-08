@@ -1,3 +1,5 @@
+**The protocol described on this page is a brainstorm, not a finalized specification or whitepaper.  The best ideas will become part of our protocol; the others won't.  We welcome Pull Requests which can help us distinguish the latter from the former.**
+
 If Bob or Ursula are unhappy doing business with one another, they may lodge a complaint which is heard at a subsequent trial.  They must initiate a trial within <n> blocks; failure to do so will cause the contract's default mechanism to execute.
 
 Trials are presided over by Jerry.

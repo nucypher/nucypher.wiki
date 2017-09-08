@@ -1,3 +1,5 @@
+**The protocol described on this page is a brainstorm, not a finalized specification or whitepaper.  The best ideas will become part of our protocol; the others won't.  We welcome Pull Requests which can help us distinguish the latter from the former.**
+
 Alice is ready to enlist the services of Ursula, an untrusted re-encryption proxy.
 
 Alice sends to Ursula a fragment of a re-encryption key (a "kFrag") and a "challenge pack," a three-column spreadsheet where column A are random secrets ("Challenges") and column B are corresponding outputs when values from column A are re-encrypted using the kFrag ("Imprints").  In the third column, Alice signs the values of the first two columns ("Alice's testimony").

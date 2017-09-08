@@ -1,3 +1,5 @@
+**The protocol described on this page is a brainstorm, not a finalized specification or whitepaper.  The best ideas will become part of our protocol; the others won't.  We welcome Pull Requests which can help us distinguish the latter from the former.**
+
 # Request Proof of Work
 
 To prevent denial of service attacks to re-encryption nodes, various other forms of request spam, and replay attacks, a proof of work algorithm may be used as a means to verify an authentic request.

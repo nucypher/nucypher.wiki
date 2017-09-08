@@ -1,3 +1,5 @@
+**The protocol described on this page is a brainstorm, not a finalized specification or whitepaper.  The best ideas will become part of our protocol; the others won't.  We welcome Pull Requests which can help us distinguish the latter from the former.**
+
 Because of the many checks on Bob and Ursula, Alice gains relative advantage in a number of areas which might be used to deny service or otherwise abuse Ursula or other Alices.
 
 ## Forged IDs
