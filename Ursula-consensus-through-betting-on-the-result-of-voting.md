@@ -1,0 +1,1 @@
+Handling every single transaction on-chain makes writing applications with NuCypher way too expensive. This method allows to scale up the consensus. Apart from being more cost-effective, it would allow using algorithms which are completely impractical on Ethereum blockchain or/and require interaction with the external world.
