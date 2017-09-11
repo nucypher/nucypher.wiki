@@ -12,14 +12,55 @@ High-level description of the protocol
 Let's call Ethereum (or similar) "expensive and secure" blockchain *upchain* and the place where data in our system is stored - *downchain*. The *downchain*
 doesn't have to be a blockchain at all, it could be just a decentralized, public key-value store.
 
-Miners (or let's call them oracles for this purpose) who hold collateral operate off-chain to publish a list of transactions (e.g. who pays who according to
+Miners (or let's call them *oracles* for this purpose) who hold collateral operate off-chain publish a list of transactions (e.g. who pays who according to
 the protocol, due to misbehaving etc). Hash of the chosen list is stored on blockchain. Then, they vote on which of these transactions are correct and which
-are not. The voting happens on-chain. The vote is also considered to be a bet on the result of the vote.
+are not. The voting happens on-chain. The result of the vote determines whether the proposed transaction really happened or not.
 
-If an oracle bets correctly (e.g. if his vote agrees with what others think) - he gets a reward. Otherwise, he gets penalised.
+The vote is also considered to be a bet on the result of the vote. If an oracle bets correctly (e.g. if his vote agrees with what others think) - he gets a
+reward. Otherwise, he gets penalised.
 
 Preparing a list of transactions to vote on
 =============================================
+Firstly, the oracles should agree on which transactions to vote on. It is important that they vote on the same list because otherwise they may get penalized
+by the protocol without being wrong.
+
+In brief, every oracle in the proposed protocol publishes a hash of his proposed list on upchain. The hash of the next block pseudo-randomly determines the
+hash of the list which will be voted on. Every oracle sends an acknowledge that they can see the corresponding transaction list on the downchain. If more than
+50% can see this list, the voting will proceed (only with oracles who acknowledged). However if they haven't, the selection of the list is repeated.
+
+The transaction list is sotred in the form::
+
+    <Source address>, <Destination address>, <Value>
+    ...
+
+Pseudo-code to select the list of transactions to vote on::
+
+    N_oracles = ...
+    observed_list = 0
+
+    while observed_list / N_oracles < 0.50:
+        observed_list = 0
+
+        # Stage 1.
+        # Oracles publish their lists
+        for oracle in oracles:
+            with oracle:
+                publish_downchain(oracle, transaction_list)
+                publish_upchain(contract, oracle, hash(transaction_list))
+
+        # Stage 2.
+        # The list which hash is closest to the latest block is the one to vote on
+        wait(next_block)
+        list_hash = argmin({list_hash -> dist(list_hash, block_hash)})
+
+        # Stage 3.
+        # Oracles acknowledge that they saw the transaction list on downchain
+        for oracle in oracles:
+            with oracle:
+                if list_hash in downchain and hash(downchain[list_hash] == list_hash):
+                    observed_list += 1
+
+    # We get here only when >50% of oracles saw that list of transactions
 
 Anonymous voting
 ==================
