@@ -95,5 +95,5 @@ The problem of this method is that it is very expensive. It costs about $4 to vo
 prohibitevely expensive.
 Perhaps, it's possible to vote on every bit of `hash(votes)`, but that is still very expensive.
 
-Optimizing gas pricing
-========================
+In order to save on price, the protocol can be executed totally off-chain most of the times (by a pseudorandomly-selected oracle). However, the correctness of
+his vote calculation can be occasionally checked by executing calculation of the tally for a random bit in the `votes` on-chain.
