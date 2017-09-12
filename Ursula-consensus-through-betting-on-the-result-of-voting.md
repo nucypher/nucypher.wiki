@@ -64,7 +64,7 @@ Pseudo-code to select the list of transactions to vote on::
 
 Voting on transactions
 ==================
-Now everyone knows which ``transaction_list'' to vote on. The votes of each oracle will look like a list of bits with the length of transaction list.
+Now everyone knows which `transaction_list` to vote on. The votes of each oracle will look like a list of bits with the length of transaction list.
 
 Non-anonymous voting
 -----------------------
