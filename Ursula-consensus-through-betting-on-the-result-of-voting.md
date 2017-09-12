@@ -80,6 +80,7 @@ The naive voting scheme works like::
             execute(tx)
             ... penalize those who voted othervise ...
 
+In order to save on gas, all the transactions are voted on in one transaction.
 The problem with this method is that the result of each oracle's vote is publicly broadcasted. And since normally almost nobody cheats, it's very tempting to
 look at what the first oracle submitted and just repeat his vote.
 If in order to figure out whether the transaction should happen or not we should do a relatively simple computation (e.g. validating 2 signatures and possibly
@@ -88,6 +89,11 @@ undermining the security of the scheme.
 
 Anonymous voting
 -------------------
+It is possible to vote anonymously even within the EVM - [Paper](https://eprint.iacr.org/2017/110.pdf), [Github](https://github.com/stonecoldpat/anonymousvoting).
+The voting happens on every transaction.
+The problem of this method is that it is very expensive. It costs about $4 to vote per transaction to vote on per oracle at the time of writing, which is
+prohibitevely expensive.
+Perhaps, it's possible to vote on every bit of ``hash(votes)'', but that is still very expensive.
 
 Optimizing gas pricing
 ========================
