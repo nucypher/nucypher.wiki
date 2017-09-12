@@ -28,12 +28,12 @@ In brief, every oracle in the proposed protocol publishes a hash of his proposed
 hash of the list which will be voted on. Every oracle sends an acknowledge that they can see the corresponding transaction list on the downchain. If more than
 50% can see this list, the voting will proceed (only with oracles who acknowledged). However if they haven't, the selection of the list is repeated.
 
-The transaction list is sotred in the form::
+The transaction list is sotred in the form:
 
     <Source address>, <Destination address>, <Value>
     ...
 
-Pseudo-code to select the list of transactions to vote on::
+Pseudo-code to select the list of transactions to vote on:
 
     N_oracles = ...
     observed_list = 0
@@ -68,7 +68,7 @@ Now everyone knows which `transaction_list` to vote on. The votes of each oracle
 
 Non-anonymous voting
 -----------------------
-The naive voting scheme works like::
+The naive voting scheme works like:
 
     for oracle in oracles:
         with oracle:
