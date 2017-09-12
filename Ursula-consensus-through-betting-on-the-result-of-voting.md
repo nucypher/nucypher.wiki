@@ -89,11 +89,23 @@ undermining the security of the scheme.
 
 Anonymous voting
 -------------------
-It is possible to vote anonymously even within the EVM - [Paper](https://eprint.iacr.org/2017/110.pdf), [Github](https://github.com/stonecoldpat/anonymousvoting).
-The voting happens on every transaction.
-The problem of this method is that it is very expensive. It costs about $4 to vote per transaction to vote on per oracle at the time of writing, which is
-prohibitevely expensive.
-Perhaps, it's possible to vote on every bit of `hash(votes)`, but that is still very expensive.
+It is possible to do fully anonymous voting on Ethereum blockchain, but it's expensive [Paper](https://eprint.iacr.org/2017/110.pdf),
+[Github](https://github.com/stonecoldpat/anonymousvoting).
 
-In order to save on price, the protocol can be executed totally off-chain most of the times (by a pseudorandomly-selected oracle). However, the correctness of
-his vote calculation can be occasionally checked by executing calculation of the tally for a random bit in the `votes` on-chain.
+We don't have to do fully anonymous voting, however. We require the participants to just commit to their vote before the poll, but we want to know who voted
+for what after we've calculated the results. So, the voting scheme could simply be:
+
+    # Commit phase
+    for oracle in oracles:
+        with oracle:
+            nonce = secure_random()
+            publish(sha3(nonce + vote))
+
+    # De-anonymize ourselves and vote
+    for oracle in oracles:
+        with oracle:
+            publish(nonce, vote)
+        verify(sha3(nonce + vote) is correct)
+
+    # Now, as we know the exact votes, execute a non-anonymous scheme
+    total_vote = sum(correct votes)
