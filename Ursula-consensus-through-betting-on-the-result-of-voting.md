@@ -83,7 +83,7 @@ The naive voting scheme works like::
 The problem with this method is that the result of each oracle's vote is publicly broadcasted. And since normally almost nobody cheats, it's very tempting to
 look at what the first oracle submitted and just repeat his vote.
 If in order to figure out whether the transaction should happen or not we should do a relatively simple computation (e.g. validating 2 signatures and possibly
-do 1 re-encryption), it's probably easier to just validate. However when tests become more complex, it's easier to repeat the vote of the first oracle,
+do 1 re-encryption, like in [[Payment-models:--prepay-for-availability]]), it's probably easier to just validate. However when tests become more complex, it's easier to repeat the vote of the first oracle,
 undermining the security of the scheme.
 
 Anonymous voting
