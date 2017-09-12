@@ -62,8 +62,32 @@ Pseudo-code to select the list of transactions to vote on::
 
     # We get here only when >50% of oracles saw that list of transactions
 
-Anonymous voting
+Voting on transactions
 ==================
+Now everyone knows which ``transaction_list'' to vote on. The votes of each oracle will look like a list of bits with the length of transaction list.
+
+Non-anonymous voting
+-----------------------
+The naive voting scheme works like::
+
+    for oracle in oracles:
+        with oracle:
+            for i, txs in enumerate(transaction_list):
+                tx_vote[i] += 0 / 1  # result of an oracle-side validation
+
+    for vote, tx in zip(tx_vote, transaction_list):
+        if vote > len(oracles) / 2:
+            execute(tx)
+            ... penalize those who voted othervise ...
+
+The problem with this method is that the result of each oracle's vote is publicly broadcasted. And since normally almost nobody cheats, it's very tempting to
+look at what the first oracle submitted and just repeat his vote.
+If in order to figure out whether the transaction should happen or not we should do a relatively simple computation (e.g. validating 2 signatures and possibly
+do 1 re-encryption), it's probably easier to just validate. However when tests become more complex, it's easier to repeat the vote of the first oracle,
+undermining the security of the scheme.
+
+Anonymous voting
+-------------------
 
 Optimizing gas pricing
 ========================
