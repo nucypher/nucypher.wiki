@@ -93,7 +93,7 @@ It is possible to vote anonymously even within the EVM - [Paper](https://eprint.
 The voting happens on every transaction.
 The problem of this method is that it is very expensive. It costs about $4 to vote per transaction to vote on per oracle at the time of writing, which is
 prohibitevely expensive.
-Perhaps, it's possible to vote on every bit of ``hash(votes)'', but that is still very expensive.
+Perhaps, it's possible to vote on every bit of `hash(votes)`, but that is still very expensive.
 
 Optimizing gas pricing
 ========================
