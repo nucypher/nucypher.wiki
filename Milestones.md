@@ -1,3 +1,5 @@
+The milestones here are combinations of projects "ready" (in the minimal viable state).
+
 The first thing we want to achieve is the user-facing API (pretty much to demonstrate developers how they can use the KMS):
 [User-facing API](https://github.com/nucypher/nucypher-kms/projects/3)
 
