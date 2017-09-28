@@ -17,6 +17,14 @@ When our auction happens, Stakers will send the tokens that they are willing to 
 
 When the block time is over, we decide who the auction winners are. The winners will be the top Stakers of that block duration and they will be rewarded with a Node ID. The number of winners can be variable based on a percentage of the amount of stakers trying to join in, or it can be a hardcoded number. We take the Keccak-256 hash of the previous block and a counter of the winner's position -- this hexdigest becomes the Staker's Node ID.
 
+### Why?
+
+Why should IDs be generated randomly? Well, it offers two benefits:
+
+1. A malicious Ursula won't be able to bruteforce IDs to get a hamming distance to a kFrag that they want for any malicious reason. (Maybe they want to control all the kFrags to Hillary Clinton's emails!)
+
+2. Game theory. By limiting the amount of nodes that can join during a time frame and allowing the highest staking nodes to join helps drive value in the currency.
+
 ## Miscellaneous
 
 During this auction, we will also be able to use this as a way of recording Ursula's cert information on the blockchain.
