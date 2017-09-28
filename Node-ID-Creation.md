@@ -19,7 +19,7 @@ When the block time is over, we decide who the auction winners are. The winners 
 
 ### Why?
 
-Why should IDs be generated randomly? Well, it offers two benefits:
+Why should IDs be generated in this manner? Well, it offers two benefits:
 
 1. A malicious Ursula won't be able to bruteforce IDs to get a hamming distance to a kFrag that they want for any malicious reason. (Maybe they want to control all the kFrags to Hillary Clinton's emails!)
 
