@@ -2,7 +2,7 @@
 
 NuCypher-KMS empowers actors to share with groups of people across the internet through untrusted intermediaries.
 
-Traditionally, narratives explaining the interchange involved in such a system involve a cast of characters including, at least, Alice, who seeks to share a secret, and Bob, who hopes to be in on Alice's secret.
+Traditionally, narratives explaining the interchange involved in such a system involve a cast of characters including, at least, Alice, who seeks to share a secret, and Bob, who hopes to be in on Alice's secret.  Our cast includes several other characters who are unique to the power dynamics of proxy re-encryption. 
 
 ## Cast of Characters
 
