@@ -1,3 +1,4 @@
+```
 tux [9:45 PM]
 Well, I need to look at the code. Has it changed since it would just store the key in `_contents`?
 jmyles [9:46 PM]
@@ -196,3 +197,4 @@ in that case, the key will get copied to a traceback!
 If on a thread, it might stay in memory for hours or days, or another reference might be made when it's passed along with locals() to a logging facility. (edited)
 [10:27 PM]
 You see what I mean?  When you start *really* thinking about where secrets can go in memory, you realize that it's just not a threat model that you can contend with this way. (edited)
+```
