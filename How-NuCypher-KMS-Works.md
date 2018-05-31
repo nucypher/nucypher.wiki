@@ -8,7 +8,7 @@ Traditionally, narratives explaining the interchange involved in such a system i
 
 #### Alice
 
-Alice wants to provisionally share secrets with dozens or hundreds of other people and she's willing to pay a reasonable rate to delegate the hard parts to someone else.
+Alice wants to provisionally share secrets with dozens or hundreds of other people and she's willing to pay a reasonable rate to delegate the hard parts to someone else.  Alice may not be the producer of these secrets; she may want to establish a pathway for others to share secrets with this cohort of recipients.  
 
 Alice wants to be able to subsequently revoke access.  And she may decide subsequently to disappear, never to be heard from again.  However, she expects that her contracts will be fulfilled and thus that secrets will continue to be be shared with (and only with) those she has authorized.
 
@@ -24,23 +24,22 @@ When Ursula decides to open for business, she publicizes a few important pieces 
 * The existence of her Stake, which she uses in part to assert capacity and commitment.
 * Whether or not she is accepting new clients, should Alice wish to inquire.
 
-Ursula considers an offer from Alice - a Policy.  This Policy requires Ursula to store fragments of a key "a kFrag" which can be used to re-encrypt ciphertext so that a specific character can read it.  For this service, Alice will pay Ursula each time she successfully re-encrypts data.
+Ursula considers an offer from Alice - an Arrangement.  This Arrangement requires Ursula to store fragments of a key "a kFrag" which can be used to re-encrypt ciphertext so that a specific character can read it.  For this service, Alice will pay Ursula for the duration of the Arrangement.
+
+Alice asks enough Ursulas to accept Arrangements to support an entire Policy - the capacity of Bob to receive messages.
 
 If Ursula accepts, Alice sends her a few important things:
 
-* An account, whose key is used to sign the agreement, which will be used to pay Ursula for her services ("The Fund").  Ursula might also be paid by the re-encryption audience.  In fact, Alice may choose not to put any tokens in The Fund at all, leaving her audience to pay as they go.
-* A list of public keys which are authorized to debit from The Fund.
+* An account, whose key is used to sign the agreement, which will be used to pay Ursula for her services ("The Fund").
 * The kFrag.
-* A "challenge pack" (more on this later) and a "treasure map" which lists other Ursulas who possess other kFrags in the same group.  These are encrypted so that Ursula can't read them, but she is expected to deliver them on demand during the duration of The Policy.
+* The public key for the Policy (sometimes called the "delegating key").
+* The public encrypting key for Bob.
 
-
-she finds herself fielding inquiries from **Bob**, the person with whom Alice hopes to secretly communicate.
+Once a sufficient number of Ursulas accept these Arrangements, Alice crafts a "Treasure Map" - a list of Ursulas for Bob to follow when he's ready to retrieve secrets.
 
 #### Bob
 
 Bob and Alice go way back.  Bob has shared his public key with Alice, which Alice can then use to generate a set of re-encryption "key fragments" ("kFrags"), a subset of which (a "critical key mass") can be used to gain access to The Secret.
 
 Knowing that Alice has contracted with Ursula, Bob spends some time searching for Ursula.  Once he finds her, he requests the Challenge Pack and Treasure Map.
-
-
 
