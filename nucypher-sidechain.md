@@ -68,6 +68,8 @@ The sidechain block `i` has to be produced only by one specific Ursula such as:
 ```python
 def check_ursula_permissions():
     assert ursulas[u] == msg.sender
+    # Warning: this randomness could be vulnerable
+    # Other way could be used
     assert u == uint(blockhash(e)) % len(ursulas)
 ```
 e.g. an Ursula who is to produce the current block is to be selected by a hash
@@ -130,6 +132,8 @@ def get_sidechain_tip():
     return confirmation_pool[pool_cursor]
 
 def get_last_confirmed():
+    # Simply choose the longest chain from the pool
+    # and iterate n_confirmations to the past
     i = argmax(chain_sizes)
     n = confirmation_pool_n[i]
     for j in range(n_confirmations):
