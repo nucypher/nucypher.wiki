@@ -152,3 +152,5 @@ how they behaved and get slashed accordingly (eventually). However, if they
 report incorrectly, anyone can submit a Merkle proof (which can be checked
 on-chain), and they'll be penalized (very hard) for lying, while the
 whistleblower (William?) gets a significant bounty.
+The whistleblower can report at any time until the next period ended. The proof
+has to belong to the previous period though.
