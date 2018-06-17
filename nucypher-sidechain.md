@@ -70,6 +70,7 @@ def check_ursula_permissions():
     assert ursulas[u] == msg.sender
     # Warning: this randomness could be vulnerable
     # Other way could be used
+    # Also Ursulas have equal probability here: should be proportional to stake instead
     assert u == uint(blockhash(e)) % len(ursulas)
 ```
 e.g. an Ursula who is to produce the current block is to be selected by a hash
@@ -140,3 +141,14 @@ def get_last_confirmed():
         root_hash, n = sidechain_blocks[n]
     return root_hash
 ```
+
+It is common to have participants "exiting" sidechains. In our case, "exit"
+means giving an Ethereum smart contract information about who gets slashed and
+who doesn't, depending on the misbehavior reported.
+
+The basic idea is the following.
+Periodically (every period which is equal to 1 day), nodes self-report about
+how they behaved and get slashed accordingly (eventually). However, if they
+report incorrectly, anyone can submit a Merkle proof (which can be checked
+on-chain), and they'll be penalized (very hard) for lying, while the
+whistleblower (William?) gets a significant bounty.
