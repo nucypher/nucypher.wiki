@@ -1,5 +1,6 @@
-NuCypher sidechain design
-===========================
+# NuCypher sidechain design
+
+## Intro
 
 When Bob asks Ursula to re-encrypt, he can go two ways. He can go totally
 off-chain, and then he's on mercy of Ursulas being honest.
@@ -8,9 +9,27 @@ But Bob can also choose his request to be enforced. For that, he can log his
 request on side-chain, and now, if Ursula doesn't
 re-encrypt that in a certain timeframe, she gets slashed.
 
-There are two things which we want to report to blockchain: Ursula not
-responsive or misbehaving, or Ursula behaving well.
-These merged in two different Merkle trees.
+## Threat model. What we want to avoid
+
+* Ursulas systematically not submitting blocks to the side-chain. We want
+  the majority of Ursulas to do that.
+* Ursulas submitting wrong blocks to side-chain.
+* Ethereum miners forming blocks in such a way that they are selected more often
+  as block submitters on the sidechain.
+* Submitting blocks with valid but old re-encryptions onto the side-chain with
+  the intent to create a spam attack.
+* Bob submitting too many re-encryptions to overload validators of the
+  side-chain or a specific Ursula.
+* Causing wrong Ursulas to be penalized when exiting side-chain.
+* Not being penalized while submitting wrong blocks (due to too high fees for
+  others to submit proofs?).
+
+## Sidechain
+
+Ursula re-encrypting correctly, Ursula misbehaving and Ursula having a
+re-encryption pending a are  the three things which we want to report to
+blockchain.
+These merged in three different Merkle trees.
 
 Records in the first tree are: `(capsule, None, metainformation)` or
 `(capsule, wrong_cfrag, metainformation)`, where `metainformation`
@@ -64,21 +83,8 @@ number `e` such as:
 ```
 There is a list of active Ursulas `ursulas` such as all Ursulas can be
 enumerated as `ursulas[u]`.
-The sidechain block `i` has to be produced only by one specific Ursula such as:
-```python
-def check_ursula_permissions():
-    assert ursulas[u] == msg.sender
-    # Warning: this randomness could be vulnerable
-    # Other way could be used
-    # Also Ursulas have equal probability here: should be proportional to stake instead
-    assert u == uint(blockhash(e)) % len(ursulas)
-```
-e.g. an Ursula who is to produce the current block is to be selected by a hash
-on Ethereum blockchain.
-If this Ursula misses her spot to commit the Merkle root, she cannot do it
-anymore.
-Committing to the main chain should probably also be incentivized by mining
-extra NU tokens.
+Each Ursula `ursulas[i]` should be selected pseudo-randomly, but proportional to
+the amount of stake she has. We discuss it separately at the end of the issue.
 
 Sidechain blocks are replicated by all Ursulas, only Merkle roots are stored
 on Ethereum blockchain.
@@ -142,6 +148,8 @@ def get_last_confirmed():
     return root_hash
 ```
 
+## Merging to Ethereum blockchain
+
 It is common to have participants "exiting" sidechains. In our case, "exit"
 means giving an Ethereum smart contract information about who gets slashed and
 who doesn't, depending on the misbehavior reported.
@@ -154,3 +162,23 @@ on-chain), and they'll be penalized (very hard) for lying, while the
 whistleblower (William?) gets a significant bounty.
 The whistleblower can report at any time until the next period ended. The proof
 has to belong to the previous period though.
+
+## Pseudorandom selection of Ursulas
+
+_This will be replaced_
+
+The sidechain block `i` has to be produced only by one specific Ursula such as:
+```python
+def check_ursula_permissions():
+    assert ursulas[u] == msg.sender
+    # Warning: this randomness could be vulnerable
+    # Other way could be used
+    # Also Ursulas have equal probability here: should be proportional to stake instead
+    assert u == uint(blockhash(e)) % len(ursulas)
+```
+e.g. an Ursula who is to produce the current block is to be selected by a hash
+on Ethereum blockchain.
+If this Ursula misses her spot to commit the Merkle root, she cannot do it
+anymore.
+Committing to the main chain should probably also be incentivized by mining
+extra NU tokens.
