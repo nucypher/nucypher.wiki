@@ -29,15 +29,16 @@ re-encrypt that in a certain timeframe, she gets slashed.
 Ursula re-encrypting correctly, Ursula misbehaving and Ursula having a
 re-encryption pending a are  the three things which we want to report to
 blockchain.
-These merged in three different Merkle trees.
+These merged in three different Merkle trees. Let's call them `tree_req`,
+`tree_good` and `tree_bad`.
 
-Records in the first tree are: `(capsule, None, metainformation)` or
-`(capsule, wrong_cfrag, metainformation)`, where `metainformation`
-is all possible things we may need (signatures, etc) which are not important
-to explain the essense of the protocol.
-Let's call Merkle trees which can be used to prove that the node is faulty (or
-not) as `tree_bad` and `tree_good` with Merkle roots
-`root_bad` and `root_good`.
+In `tree_req`, there are request for Ursulas in format: `(capsule,
+verification_keys, policy_proof[u], sig_b)`, where `policy_proof[u]` proves that
+Ursula `u` indeed should process for this policy, and `sig_b` is a signature by
+Bob (in order to apply per-Bob limits).
+In `tree_good` and `tree_bad`, there are responses by Ursulas in form `(cfrag,
+sig_u)`. Absence of Ursula's signature isn't recorded and considered as "no
+response".
 
 We have a sidechain with relatively rare blocks (every `s` Ethereum blocks)
 which commit Merkle roots to Etherereum blockchain.
@@ -91,9 +92,8 @@ on Ethereum blockchain.
 Each Ursula can check validity of every block. The block is valid if:
 * Every entry in `tree_good` is correct and didn't exist previously (maybe the
 latter isn't required?).
-* Every entry in `tree_bad` has either incorrect `cfrag`; or has an empty
-cfrag and the capsule didn't have a corresponding
-  cfrag in any previous `tree_good` or current `tree_good`.
+* Every entry in `tree_bad` has an incorrect `cfrag`.
+* Every entry in `tree_req` has a correct re-encryption request.
 So, each Ursula can validate any block and form her own copy of the sidechain,
 and all honest Ursulas should have the same sidechain.
 
@@ -135,7 +135,7 @@ def add_block(prev_hash, root_hash):
     chain_sizes[current_cursor] = chain_size
     sidechain_blocks[current_block] = (root_hash, prev_n)
 
-def get_sidechain_tip():
+def get_sidechain_head():
     return confirmation_pool[pool_cursor]
 
 def get_last_confirmed():
@@ -163,22 +163,67 @@ whistleblower (William?) gets a significant bounty.
 The whistleblower can report at any time until the next period ended. The proof
 has to belong to the previous period though.
 
+There could be a proof of that a bad response took place (proof of inclusion in
+`tree_bad` over the last period). This is a "final" proof.
+
+There could be though a proof that a request was unresponded for too long by
+having a proof of inclusion into a sufficiently old (but in-period) `tree_req`.
+This proof can potentially be wrong, and anyone can disprove it by showing that
+the a correct response is posted in `tree_good`.
+
+Committing a sidechain block should be rewarded so that Ursulas are incentivized
+to do it. Alternatively, they could be penalized for non-submitting.
+
 ## Pseudorandom selection of Ursulas
 
-_This will be replaced_
+First of all, we don't care as much about unpredictability of Ursula selection
+as we care that random selection of Ursula should be unaffected by anyone
+(including Ethereum miners). Simply, every sidechain block we can execute on
+Ethereum blockchain:
+```
+random_ursula = hash(random_ursula)
+```
+where we have `random_ursula = <some_256_bit_hash>` at sidechain's block `0`.
+If for some reason (?) we want `random_ursula` to be unpredictable, we can throw
+an ID of each new Ursula joining the network into the hash.
 
-The sidechain block `i` has to be produced only by one specific Ursula such as:
+The sidechain block `i` has to be produced only by one specific Ursula.
+It would be very simple to select between Ursulas with equal probability:
 ```python
 def check_ursula_permissions():
     assert ursulas[u] == msg.sender
-    # Warning: this randomness could be vulnerable
-    # Other way could be used
-    # Also Ursulas have equal probability here: should be proportional to stake instead
-    assert u == uint(blockhash(e)) % len(ursulas)
+    assert u == uint(random_ursula) % len(ursulas)
 ```
-e.g. an Ursula who is to produce the current block is to be selected by a hash
-on Ethereum blockchain.
 If this Ursula misses her spot to commit the Merkle root, she cannot do it
 anymore.
-Committing to the main chain should probably also be incentivized by mining
-extra NU tokens.
+
+However, we need to select Ursulas with probability _proportional to stake_. We
+can do it in the following way.
+Every period, Ursulas do in `confirm_activity`:
+```python
+stake_cumsum = {uint16 -> uint256}  # ursula_number -> cumulative stake
+total_stake = uint256
+ursulas_number: uint16 = 0
+
+def confirm_activity(...):
+    ...
+    # Ursula number is iterated from 0 to number of ursulas
+    if first_ursula():  # First Ursula to be confirmed in this period
+        total_stake = 0
+        ursulas_number = 0
+        stake_cumsum[0] = 0
+    stake_cumsum[ursulas_number] = total_stake
+    stake_cumsum[ursulas_number + 1] = 0  # in case it was the last Ursula
+    total_stake += stakes[u]
+```
+Keys of mapping `stake_cumsum` have a form `0, 1, 2, ..., N, 0`.
+
+Selection of random Ursula (in the next period!) would be done through binary
+search.
+```python
+def check_ursula_permissions():
+    assert ursulas[u] == msg.sender
+    stake_pos = uint(random_ursula) % total_stake
+    u_ = binary_search(stake_cumsum, stake_pos)  # done in log2(total_stake) time
+    assert u == u_
+```
