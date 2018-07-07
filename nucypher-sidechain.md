@@ -180,10 +180,13 @@ First of all, we don't care as much about unpredictability of Ursula selection
 as we care that random selection of Ursula should be unaffected by anyone
 (including Ethereum miners). Simply, every sidechain block we can execute on
 Ethereum blockchain:
+```python
+random_ursula = uint(hash(random_ursula))
 ```
-random_ursula = hash(random_ursula)
-```
-where we have `random_ursula = <some_256_bit_hash>` at sidechain's block `0`.
+(note taht this is a biased way to generate random numbers, the proper one is
+mentioned later).
+
+where we have `hash` is `<some_256_bit_hash>` at sidechain's block `0`.
 If for some reason (?) we want `random_ursula` to be unpredictable, we can throw
 an ID of each new Ursula joining the network into the hash.
 
@@ -192,7 +195,7 @@ It would be very simple to select between Ursulas with equal probability:
 ```python
 def check_ursula_permissions():
     assert ursulas[u] == msg.sender
-    assert u == uint(random_ursula) % len(ursulas)
+    assert u == random_ursula % len(ursulas)
 ```
 If this Ursula misses her spot to commit the Merkle root, she cannot do it
 anymore.
@@ -223,7 +226,15 @@ search.
 ```python
 def check_ursula_permissions():
     assert ursulas[u] == msg.sender
-    stake_pos = uint(random_ursula) % total_stake
+    stake_pos = random_ursula % total_stake
     u_ = binary_search(stake_cumsum, stake_pos)  # done in log2(total_stake) time
     assert u == u_
+```
+
+Also, the PRNG should be made unbiased, for example in the following manner:
+```python
+while True:
+    random_ursula = uint(hash(random_ursula))
+    if random_ursula < max_uint // total_stake * total_stake:
+        break
 ```
