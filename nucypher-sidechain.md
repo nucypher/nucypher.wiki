@@ -27,7 +27,7 @@ re-encrypt that in a certain timeframe, she gets slashed.
 ## Sidechain
 
 Ursula re-encrypting correctly, Ursula misbehaving and Ursula having a
-re-encryption pending a are  the three things which we want to report to
+re-encryption pending are the three things which we want to report to
 blockchain.
 These merged in three different Merkle trees. Let's call them `tree_req`,
 `tree_good` and `tree_bad`.
@@ -163,27 +163,27 @@ whistleblower (William?) gets a significant bounty.
 The whistleblower can report at any time until the next period ended. The proof
 has to belong to the previous period though.
 
-There could be a proof of that a bad response took place (proof of inclusion in
+There could be a proof that a bad response took place (proof of inclusion in
 `tree_bad` over the last period). This is a "final" proof.
 
-There could be though a proof that a request was unresponded for too long by
+There could be a proof that a request was not responded to for too long by
 having a proof of inclusion into a sufficiently old (but in-period) `tree_req`.
 This proof can potentially be wrong, and anyone can disprove it by showing that
-the a correct response is posted in `tree_good`.
+the correct response is posted in `tree_good`.
 
 Committing a sidechain block should be rewarded so that Ursulas are incentivized
-to do it. Alternatively, they could be penalized for non-submitting.
+to do it. Alternatively, they could be penalized for non-submission.
 
 ## Pseudorandom selection of Ursulas
 
-First of all, we don't care as much about unpredictability of Ursula selection
+First of all, we don't care as much about the unpredictability of Ursula selection
 as we care that random selection of Ursula should be unaffected by anyone
 (including Ethereum miners). Simply, every sidechain block we can execute on
 Ethereum blockchain:
 ```python
 random_ursula = uint(hash(random_ursula))
 ```
-(note taht this is a biased way to generate random numbers, the proper one is
+(note tht this is a biased way to generate random numbers, the proper one is
 mentioned later).
 
 where we have `hash` is `<some_256_bit_hash>` at sidechain's block `0`.
@@ -200,9 +200,7 @@ def check_ursula_permissions():
 If this Ursula misses her spot to commit the Merkle root, she cannot do it
 anymore.
 
-However, we need to select Ursulas with probability _proportional to stake_. We
-can do it in the following way.
-Every period, Ursulas do in `confirm_activity`:
+However, we need to select Ursulas with probability _proportional to their stake_. We can do it in the following way. Every period, Ursulas do in `confirm_activity`:
 ```python
 stake_cumsum = {uint16 -> uint256}  # ursula_number -> cumulative stake
 total_stake = uint256
