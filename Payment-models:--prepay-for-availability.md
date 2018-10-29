@@ -74,7 +74,7 @@ doesn't do that, Ursula was ok and continue)::
 
     Guys, Ursula got the wrong result! ch_i, ch_j, ch_h, sig(alice, ch_h + ch_i + ch_j)
 
-Smart contract can verify that Ursula's response is not the same as the challenge pack response, so it starts waiting for Ursula to publish here rekey if she
+Smart contract can verify that Ursula's response is not the same as the challenge pack response, so it starts waiting for Ursula to publish her rekey if she
 wants to prove that Alice was lying about the value in the challenge pack::
 
     I (Ursula) did everything right, just verify it yourself: kFrag, sig(ursula, hash(kFrag))
